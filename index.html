@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1200">
     <title>Fauzan Iksan Pambudi - Portofolio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -88,7 +88,7 @@
         .game-menu-btn::after {
             left: calc(100% + 12px);
         }
-        .game-menu-btn:hover::before, .game-menu-btn:hover::after {
+        .game-menu-btn:hover::before, .game-menu-btn::after {
             width: 18px;
         }
 
@@ -376,33 +376,14 @@
                         <h4 class="font-anton text-lg sm:text-xl tracking-wider text-green-950 uppercase mb-4">
                             <span data-i18n="lang_title">BAHASA</span> <span class="text-sm font-oswald text-green-700 font-normal" data-i18n="lang_sub">(KOMUNIKASI)</span>
                         </h4>
-                        <div class="space-y-3">
-                            <div>
-                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
-                                    <span>INDONESIA</span>
-                                    <span>95%</span>
-                                </div>
-                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 95%"></div>
-                                </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-green-50 border border-green-200">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+                                <span class="text-xs font-oswald tracking-wider uppercase font-semibold text-green-950">INDONESIA</span>
                             </div>
-                            <div>
-                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
-                                    <span data-i18n="lang_java">JAWA</span>
-                                    <span>100%</span>
-                                </div>
-                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 100%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
-                                    <span>ENGLISH</span>
-                                    <span>50%</span>
-                                </div>
-                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 50%"></div>
-                                </div>
+                            <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-green-50 border border-green-200">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                                <span data-i18n="lang_java" class="text-xs font-oswald tracking-wider uppercase font-semibold text-green-950">JAWA</span>
                             </div>
                         </div>
                     </div>
