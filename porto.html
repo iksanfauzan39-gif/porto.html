@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauzan Iksan Pambudi - Portofolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'anton': ['"Anton"', 'sans-serif'],
+                        'bebas': ['"Bebas Neue"', 'sans-serif'],
+                        'oswald': ['"Oswald"', 'sans-serif'],
+                        'inter': ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-white': '#ffffff',
+                        'brand-soft': '#f0fdf4',
+                        'brand-sage': '#dcfce7',
+                        'brand-green': '#15803d',
+                        'brand-emerald': '#059669',
+                        'brand-dark': '#052e16',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #052e16;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Green & White Background */
+        .ambient-bg {
+            position: relative;
+            background: radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.16) 0%, rgba(240, 253, 244, 0.7) 45%, #ffffff 85%);
+        }
+
+        .ambient-bg-left {
+            position: relative;
+            background: radial-gradient(circle at 15% 40%, rgba(21, 128, 61, 0.14) 0%, rgba(240, 253, 244, 0.8) 45%, #ffffff 85%);
+        }
+
+        /* Proteksi Foto (Anti Copy / Drag / Klik Kanan) */
+        .proteksi-foto {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* Menu Button Hover Effect (Game Menu Style) */
+        .game-menu-btn {
+            position: relative;
+            letter-spacing: 0.25em;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .game-menu-btn:hover {
+            color: #15803d;
+            transform: scale(1.08);
+        }
+        .game-menu-btn::before, .game-menu-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 0;
+            height: 2px;
+            background: #15803d;
+            transition: width 0.25s ease;
+        }
+        .game-menu-btn::before {
+            right: calc(100% + 12px);
+        }
+        .game-menu-btn::after {
+            left: calc(100% + 12px);
+        }
+        .game-menu-btn:hover::before, .game-menu-btn:hover::after {
+            width: 18px;
+        }
+
+        /* Pill Navbar Active State */
+        .nav-pill.active {
+            background-color: #15803d;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+        }
+
+        /* Skill Tooltip */
+        .skill-badge {
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .skill-badge:hover {
+            transform: translateY(-5px);
+        }
+        .skill-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: #052e16;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 20;
+        }
+        .skill-badge:hover .skill-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Bento Grid Hover */
+        .project-card {
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(21, 128, 61, 0.22);
+        }
+        .project-card img {
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0fdf4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #86efac;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-green-700 selection:text-white">
+
+    <!-- Floating / Sticky Top Navigation Bar -->
+    <header id="sticky-nav" class="fixed top-0 left-0 right-0 z-40 px-6 md:px-12 py-4 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Monogram Logo -->
+            <a href="#hero" class="group flex items-center gap-2 focus:outline-none" aria-label="Home">
+                <span class="w-10 h-10 rounded-xl bg-green-700 text-white font-anton text-xl flex items-center justify-center shadow-md group-hover:bg-green-800 transition-colors">
+                    FI
+                </span>
+            </a>
+
+            <!-- Pill Navigation (Hidden on Hero top, Shown on scroll) -->
+            <nav id="pill-nav" class="hidden md:flex items-center gap-1.5 bg-white/85 backdrop-blur-md border border-green-200 rounded-full p-1.5 opacity-0 -translate-y-4 transition-all duration-500 pointer-events-none shadow-sm">
+                <a href="#profil" data-section="profil" data-i18n="nav_profile" class="nav-pill px-5 py-1.5 rounded-full text-xs font-oswald tracking-widest uppercase text-green-900 hover:text-green-700 transition-all">PROFIL</a>
+                <a href="#project" data-section="project" data-i18n="nav_project" class="nav-pill px-5 py-1.5 rounded-full text-xs font-oswald tracking-widest uppercase text-green-900 hover:text-green-700 transition-all">PROJECT</a>
+                <a href="#sertifikat" data-section="sertifikat" data-i18n="nav_cert" class="nav-pill px-5 py-1.5 rounded-full text-xs font-oswald tracking-widest uppercase text-green-900 hover:text-green-700 transition-all">SERTIFIKAT</a>
+                <a href="#contact" data-section="contact" data-i18n="nav_contact" class="nav-pill px-5 py-1.5 rounded-full text-xs font-oswald tracking-widest uppercase text-green-900 hover:text-green-700 transition-all">KONTAK</a>
+            </nav>
+
+            <!-- Language Switcher + Mobile Menu -->
+            <div class="flex items-center gap-2">
+                <!-- Toggle Bahasa ID / EN -->
+                <div class="flex items-center bg-white/90 border border-green-200 rounded-full p-1 shadow-sm">
+                    <button id="btn-lang-id" onclick="setLanguage('id')" class="px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold bg-green-700 text-white transition-all">ID</button>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold text-green-800 hover:bg-green-50 transition-all">EN</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-green-900 p-2 rounded-lg bg-white/80 border border-green-200">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-b border-green-200 p-4 flex flex-col gap-2 text-center shadow-lg">
+            <a href="#profil" data-i18n="nav_profile" class="mobile-nav-link py-2.5 text-sm font-oswald tracking-widest uppercase text-green-900 hover:bg-green-50 rounded-lg">PROFIL</a>
+            <a href="#project" data-i18n="nav_project" class="mobile-nav-link py-2.5 text-sm font-oswald tracking-widest uppercase text-green-900 hover:bg-green-50 rounded-lg">PROJECT</a>
+            <a href="#sertifikat" data-i18n="nav_cert" class="mobile-nav-link py-2.5 text-sm font-oswald tracking-widest uppercase text-green-900 hover:bg-green-50 rounded-lg">SERTIFIKAT</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link py-2.5 text-sm font-oswald tracking-widest uppercase text-green-900 hover:bg-green-50 rounded-lg">KONTAK</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SECTION 1: HERO / LANDING SCREEN (Tanpa Foto)
+    =========================================== -->
+    <section id="hero" class="ambient-bg min-h-screen w-full flex flex-col justify-between relative overflow-hidden pt-20 pb-12">
+        <!-- Decorative Ambient Green Blur -->
+        <div class="absolute -right-32 top-1/4 w-[480px] h-[480px] bg-emerald-400/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -left-32 bottom-1/4 w-[380px] h-[380px] bg-green-400/15 rounded-full blur-[110px] pointer-events-none"></div>
+        
+        <div class="flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto px-6 relative z-10 text-center">
+            
+            <!-- Badge Nama -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-green-50 border border-green-200 mb-6 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+                <span class="font-oswald text-xs sm:text-sm tracking-[0.22em] text-green-900 uppercase font-medium">
+                    Fauzan Iksan Pambudi
+                </span>
+            </div>
+
+            <!-- Big Typography PORTOFOLIO -->
+            <h1 class="font-anton text-6xl sm:text-8xl md:text-9xl lg:text-[9.5rem] tracking-tight text-green-950 leading-none select-none">
+                PORTOFOLIO
+            </h1>
+
+            <!-- Subtitle -->
+            <p data-i18n="hero_subtitle" class="mt-5 font-oswald text-sm sm:text-base md:text-lg tracking-[0.22em] text-green-900/80 uppercase font-medium max-w-2xl">
+                Mahasiswa Informatika Universitas Islam Batik Surakarta
+            </p>
+
+            <!-- Tombol MULAI -->
+            <div class="mt-14 md:mt-16 flex flex-col items-center">
+                <button onclick="scrollToSection('profil')" data-i18n="btn_start" class="game-menu-btn font-oswald text-sm sm:text-base font-semibold text-green-950 uppercase py-2 px-6 cursor-pointer">
+                    MULAI
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: PROFIL / ABOUT ME
+    =========================================== -->
+    <section id="profil" class="ambient-bg-left min-h-screen w-full py-24 px-6 md:px-12 relative overflow-hidden flex items-center">
+        <div class="absolute left-10 top-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-green-400/20 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Name + Protected Portrait -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <p data-i18n="hello_label" class="font-oswald text-xs sm:text-sm tracking-[0.22em] text-green-700 font-semibold uppercase mb-1">
+                        HALO, SAYA
+                    </p>
+                    <h2 class="font-anton text-4xl sm:text-5xl tracking-wide text-green-950 uppercase mb-6 leading-tight">
+                        FAUZAN IKSAN PAMBUDI
+                    </h2>
+
+                    <!-- Portrait Container -->
+                    <div class="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-green-100 group" oncontextmenu="return false;">
+                        <img 
+                            src="foto.png" 
+                            onerror="this.src='https://placehold.co/600x800/15803d/ffffff?text=Fauzan+Iksan'"
+                            alt="Fauzan Iksan Pambudi" 
+                            class="w-full h-full object-cover object-center proteksi-foto group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-green-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-[10px] font-oswald tracking-widest text-white uppercase z-20">
+                            <span data-i18n="role_tag">WEB DEV &bull; DESAINER</span>
+                            <span>UNIBA SURAKARTA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: About Me, Skills, Education, Experience, Language -->
+                <div class="lg:col-span-7 flex flex-col gap-7">
+                    
+                    <!-- ABOUT ME -->
+                    <div>
+                        <h3 class="font-anton text-2xl sm:text-3xl tracking-wider text-green-950 uppercase mb-3 flex items-center gap-3">
+                            <span data-i18n="about_title">TENTANG SAYA</span>
+                            <span class="h-[2px] flex-1 bg-gradient-to-r from-green-600/50 to-transparent"></span>
+                        </h3>
+                        <p data-i18n="about_desc" class="text-sm leading-relaxed text-slate-700 text-justify">
+                            Mahasiswa semester 5 Jurusan Informatika di Universitas Islam Batik Surakarta yang memiliki ketertarikan pada bidang teknologi informasi dan pengembangan perangkat lunak. Memiliki kemampuan dalam pengembangan aplikasi web, pengembangan gim, dan pemrograman. Mudah beradaptasi dengan teknologi baru, mampu bekerja dalam tim, serta aktif dalam kegiatan organisasi.
+                        </p>
+                    </div>
+
+                    <!-- SOFTWARE SKILLS & PELATIHAN -->
+                    <div>
+                        <h3 data-i18n="skills_title" class="font-anton text-2xl sm:text-3xl tracking-wider text-green-950 uppercase mb-4">
+                            KEAHLIAN &amp; TOOLS
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-3.5">
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-green-700 flex items-center justify-center text-white font-bold text-sm shadow-md cursor-pointer">
+                                PHP
+                                <div class="skill-tooltip">PHP &amp; HTML/CSS</div>
+                            </div>
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-white border-2 border-green-600 flex items-center justify-center text-green-700 font-bold text-xl shadow-sm cursor-pointer">
+                                <i class="fa-solid fa-database"></i>
+                                <div class="skill-tooltip">MySQL</div>
+                            </div>
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-green-900 flex items-center justify-center text-white font-bold text-xl shadow-md cursor-pointer">
+                                <i class="fa-brands fa-github"></i>
+                                <div class="skill-tooltip">Git / GitHub</div>
+                            </div>
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-emerald-700 flex items-center justify-center text-white font-bold text-xl shadow-md cursor-pointer">
+                                <i class="fa-brands fa-figma"></i>
+                                <div class="skill-tooltip">Figma UI/UX</div>
+                            </div>
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-white border-2 border-emerald-600 flex items-center justify-center text-emerald-700 font-bold text-xl shadow-sm cursor-pointer">
+                                <i class="fa-brands fa-ubuntu"></i>
+                                <div class="skill-tooltip">Linux (Ubuntu)</div>
+                            </div>
+                            <div class="skill-badge w-12 h-12 rounded-xl bg-gradient-to-tr from-green-600 to-teal-500 flex items-center justify-center text-white font-bold text-xl shadow-md cursor-pointer">
+                                <i class="fa-solid fa-pen-nib"></i>
+                                <div class="skill-tooltip">Canva / Desain Grafis</div>
+                            </div>
+                        </div>
+                        <p data-i18n="training_desc" class="mt-3 text-xs text-slate-600">
+                            <span class="font-bold text-green-800">Pelatihan:</span> Desain Grafis &mdash; Balai Pelatihan Vokasi dan Produktivitas (BPVP) (2025)
+                        </p>
+                    </div>
+
+                    <!-- EDUCATION & EXPERIENCE -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                        <!-- Education -->
+                        <div class="bg-white border border-green-200 rounded-xl p-5 shadow-sm hover:border-green-500 transition-colors">
+                            <h4 data-i18n="edu_title" class="font-anton text-lg sm:text-xl tracking-wider text-green-950 uppercase mb-3">
+                                PENDIDIKAN
+                            </h4>
+                            <div class="flex items-start gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-600 mt-1.5 flex-shrink-0"></span>
+                                <div>
+                                    <p class="text-xs font-bold text-green-800">2024 - Sekarang</p>
+                                    <p class="text-xs font-semibold text-slate-800 uppercase mt-0.5">Universitas Islam Batik Surakarta</p>
+                                    <p data-i18n="edu_major" class="text-xs text-slate-600 mt-0.5">S1 Informatika &bull; IPK 3,63</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="bg-white border border-green-200 rounded-xl p-5 shadow-sm hover:border-green-500 transition-colors">
+                            <h4 data-i18n="exp_title" class="font-anton text-lg sm:text-xl tracking-wider text-green-950 uppercase mb-3">
+                                PENGALAMAN
+                            </h4>
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-green-600 mt-1.5 flex-shrink-0"></span>
+                                    <p data-i18n="exp_hmif" class="text-slate-700"><span class="font-bold text-green-900">HMIF Uniba:</span> Kepala Bidang Riset &amp; Development (Jul–Des 2026)</p>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 flex-shrink-0"></span>
+                                    <p data-i18n="exp_ukmi" class="text-slate-700"><span class="font-bold text-green-900">UKMI Kyai Mojo:</span> Kepala Bidang Kaderisasi (Jul–Des 2026)</p>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0"></span>
+                                    <p data-i18n="exp_lidm" class="text-slate-700"><span class="font-bold text-green-900">LIDM 2026 (NoteFlow):</span> Peserta &amp; Database Designer (Tim 4 orang)</p>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-teal-500 mt-1.5 flex-shrink-0"></span>
+                                    <p data-i18n="exp_intern" class="text-slate-700"><span class="font-bold text-green-900">CNC Computer:</span> Helper Teknisi (PKL, Sep 2023–Feb 2024)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LANGUAGE -->
+                    <div class="bg-white border border-green-200 rounded-xl p-5 shadow-sm">
+                        <h4 class="font-anton text-lg sm:text-xl tracking-wider text-green-950 uppercase mb-4">
+                            <span data-i18n="lang_title">BAHASA</span> <span class="text-sm font-oswald text-green-700 font-normal" data-i18n="lang_sub">(KOMUNIKASI)</span>
+                        </h4>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
+                                    <span>INDONESIA</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
+                                    <span data-i18n="lang_java">JAWA</span>
+                                    <span>100%</span>
+                                </div>
+                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-oswald tracking-wider uppercase text-green-950 mb-1">
+                                    <span>ENGLISH</span>
+                                    <span>50%</span>
+                                </div>
+                                <div class="w-full h-2 bg-green-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-green-700 to-emerald-500 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: PORTOFOLIO PROYEK
+    =========================================== -->
+    <section id="project" class="ambient-bg min-h-screen w-full py-24 px-6 md:px-12 relative overflow-hidden flex items-center">
+        <div class="max-w-5xl mx-auto w-full relative z-10">
+            
+            <!-- Header Title -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12 text-center">
+                <h2 data-i18n="project_title" class="font-anton text-4xl sm:text-5xl md:text-6xl tracking-wide text-green-950 uppercase">
+                    PORTOFOLIO PROYEK
+                </h2>
+                <span class="px-3 py-1 bg-green-700 text-white font-oswald text-xs tracking-widest uppercase rounded-md shadow-sm">
+                    PORTOFOLIO
+                </span>
+            </div>
+
+            <!-- Bento Grid (2 Kolom Simetris) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1: NoteFlow -->
+                <div class="project-card rounded-2xl bg-white border border-green-200 shadow-sm flex flex-col justify-between" oncontextmenu="return false;">
+                    <!-- Thumbnail Logo NoteFlow (Klik langsung buka Database + Zoom) -->
+                    <div onclick="openLightbox('NoteFlow — Schema Database', 'Database Design • Supabase', 'Struktur tabel dan relasi database NoteFlow di Supabase (Workspace, profiles, mindmaps, study_history, study_agenda, quisis, serta tabel battle).', 'Database.png')" class="h-56 overflow-hidden relative cursor-pointer bg-[#f8fafc] flex items-center justify-center p-6 border-b border-green-100">
+                        <img src="noteflow-thumb.png" onerror="this.src='https://placehold.co/600x400/ffffff/0f172a?text=NoteFlow'" alt="Logo NoteFlow" class="max-h-full max-w-full object-contain proteksi-foto">
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span data-i18n="proj1_cat" class="text-[11px] font-oswald tracking-widest text-green-700 uppercase font-semibold">Tim 4 Orang &bull; LIDM 2026</span>
+                            <h3 class="font-anton text-2xl text-green-950 tracking-wide mt-1">NOTEFLOW</h3>
+                            <p data-i18n="proj1_desc" class="text-sm text-slate-600 mt-2 leading-relaxed">Platform pembelajaran adaptif berbasis Speech-to-Text real-time, AI Mind Mapping, dan Learning Analytics untuk mahasiswa tunarungu di Indonesia.</p>
+                            
+                            <!-- Keterangan yang dibuat -->
+                            <div class="mt-3 pt-3 border-t border-green-100">
+                                <p data-i18n="proj1_role_label" class="text-[11px] font-oswald tracking-wider text-green-800 uppercase font-bold mb-1.5">Yang dibuat:</p>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside leading-relaxed">
+                                    <li data-i18n="proj1_point1">Merancang struktur dan tabel database aplikasi untuk mendukung pengelolaan data pengguna, materi pembelajaran, serta analitik belajar.</li>
+                                    <li data-i18n="proj1_point2">Model awal antarmuka UI/UX sebelum digabungkan bersama tim.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Tombol Lihat Database (Zoom), UI/UX, & Buka App -->
+                        <div class="mt-5 flex flex-wrap gap-2">
+                            <button onclick="openLightbox('NoteFlow — Schema Database', 'Database Design • Supabase', 'Struktur tabel dan relasi database NoteFlow di Supabase (Workspace, profiles, mindmaps, study_history, study_agenda, quisis, serta tabel battle).', 'Database.png')" class="px-3.5 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-white text-xs font-oswald tracking-wider uppercase transition-colors">
+                                <i class="fa-solid fa-database mr-1.5"></i><span data-i18n="btn_view_db">Lihat Database</span>
+                            </button>
+                            <button onclick="openLightbox('NoteFlow — Model UI/UX', 'Perencanaan Awal UI/UX • LIDM 2026', 'Rancangan awal model antarmuka (UI/UX) NoteFlow yang dibuat pada tahap perencanaan tim sebelum digabungkan menjadi aplikasi utuh.', 'ui.png')" class="px-3.5 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 text-green-900 border border-green-300 text-xs font-oswald tracking-wider uppercase transition-colors">
+                                <i class="fa-solid fa-layer-group mr-1.5"></i><span data-i18n="btn_view_ui">Lihat UI/UX</span>
+                            </button>
+                            <a href="https://noteflow-fe.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-oswald tracking-wider uppercase transition-colors inline-flex items-center">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i><span data-i18n="btn_open_app">Buka App</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Smart Farm -->
+                <div onclick="openLightbox('Smart Farm App', 'UI/UX & System Architecture', 'Aplikasi web dan mobile pertanian cabai & tomat dengan data sensor tanah, rekomendasi pupuk, harga pasar, dan prakiraan cuaca 30 hari.', 'https://placehold.co/600x400/059669/ffffff?text=Smart+Farm')" class="project-card rounded-2xl bg-white cursor-pointer border border-green-200 shadow-sm flex flex-col justify-between" oncontextmenu="return false;">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://placehold.co/600x400/059669/ffffff?text=Smart+Farm" alt="Smart Farm" class="w-full h-full object-cover proteksi-foto">
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <span class="text-[11px] font-oswald tracking-widest text-green-700 uppercase font-semibold">UI/UX &bull; Laravel</span>
+                        <h3 class="font-anton text-2xl text-green-950 tracking-wide mt-1">SMART FARM</h3>
+                        <p data-i18n="proj2_desc" class="text-sm text-slate-600 mt-2 leading-relaxed">Rancangan sistem pertanian cabai &amp; tomat dengan integrasi sensor tanah dan cuaca.</p>
+
+                        <!-- Keterangan yang dibuat -->
+                        <div class="mt-3 pt-3 border-t border-green-100">
+                            <p data-i18n="proj2_role_label" class="text-[11px] font-oswald tracking-wider text-green-800 uppercase font-bold mb-1.5">Yang dibuat:</p>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside leading-relaxed">
+                                <li data-i18n="proj2_point1">Struktur database &amp; wireframe UI/UX untuk budidaya cabai dan tomat.</li>
+                                <li data-i18n="proj2_point2">Konsep integrasi sensor kelembapan tanah, rekomendasi pupuk, dan pantauan harga pasar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3.5: SERTIFIKAT & PELATIHAN
+    =========================================== -->
+    <section id="sertifikat" class="ambient-bg-left w-full py-24 px-6 md:px-12 relative overflow-hidden flex items-center">
+        <div class="max-w-6xl mx-auto w-full relative z-10">
+
+            <!-- Header Title -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12 text-center">
+                <h2 data-i18n="cert_title" class="font-anton text-4xl sm:text-5xl md:text-6xl tracking-wide text-green-950 uppercase">
+                    SERTIFIKAT
+                </h2>
+                <span class="px-3 py-1 bg-green-700 text-white font-oswald text-xs tracking-widest uppercase rounded-md shadow-sm">
+                    LISENSI &amp; PELATIHAN
+                </span>
+            </div>
+
+            <!-- Grid 3 Kolom Sertifikat -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Sertifikat 1: BPVP Surakarta (Slide: sertif2.jpeg & surat-bpvp.jpg) -->
+                <div onclick="openLightbox('Sertifikat Pelatihan — Pembuatan Desain Grafis', 'BPVP Surakarta • 01 Desember 2025', 'Pelatihan Berbasis Kompetensi (PBK) secara Off-JT selama 80 JP (20 November s/d 01 Desember 2025) yang diselenggarakan oleh Balai Pelatihan Vokasi dan Produktivitas (BPVP) Surakarta, Kementerian Ketenagakerjaan RI.', ['sertif2.jpeg', 'surat-bpvp.jpg'])" class="project-card rounded-2xl bg-white border border-green-200 shadow-sm cursor-pointer flex flex-col justify-between" oncontextmenu="return false;">
+                    <div class="h-56 overflow-hidden relative bg-green-50 flex items-center justify-center p-3 border-b border-green-100">
+                        <img src="sertif2.jpeg" onerror="this.src='https://placehold.co/600x400/15803d/ffffff?text=Sertifikat+BPVP'" alt="Sertifikat BPVP Surakarta - Desain Grafis" class="w-full h-full object-cover rounded-lg proteksi-foto">
+                        <span class="absolute top-4 right-4 z-20 bg-green-950/80 text-white text-[10px] font-oswald tracking-wider px-2.5 py-0.5 rounded-full shadow">
+                            <i class="fa-regular fa-images mr-1"></i>2 SLIDE
+                        </span>
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] font-oswald tracking-widest text-green-700 uppercase font-semibold">BPVP Surakarta &bull; Des 2025</span>
+                        <h3 data-i18n="cert1_name" class="font-anton text-2xl text-green-950 tracking-wide mt-1">PEMBUATAN DESAIN GRAFIS</h3>
+                        <p data-i18n="cert1_desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Pelatihan Berbasis Kompetensi (PBK) selama 80 JP dari Kementerian Ketenagakerjaan RI &mdash; dinyatakan Lulus.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 2: PT Lintas Data Prima / UKK TJKT (sertif1.jpg) -->
+                <div onclick="openLightbox('Sertifikat Kompetensi — UKK TJKT', 'PT. Lintas Data Prima & SMKN 1 Sukoharjo • 26 April 2024', 'Lulus Ujian Kompetensi Keahlian (UKK) Teknik Jaringan Komputer dan Telekomunikasi Tahun Pelajaran 2023/2024 bersama PT. Lintas Data Prima sebagai institusi pasangan.', 'sertif1.jpg')" class="project-card rounded-2xl bg-white border border-green-200 shadow-sm cursor-pointer flex flex-col justify-between" oncontextmenu="return false;">
+                    <div class="h-56 overflow-hidden relative bg-green-50 flex items-center justify-center p-3 border-b border-green-100">
+                        <img src="sertif1.jpg" onerror="this.src='https://placehold.co/600x400/059669/ffffff?text=Sertifikat+UKK+TJKT'" alt="Sertifikat Kompetensi UKK TJKT" class="w-full h-full object-cover rounded-lg proteksi-foto">
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] font-oswald tracking-widest text-green-700 uppercase font-semibold">PT. LDP &amp; SMKN 1 Sukoharjo &bull; Apr 2024</span>
+                        <h3 data-i18n="cert2_name" class="font-anton text-2xl text-green-950 tracking-wide mt-1">KOMPETENSI TJKT (UKK)</h3>
+                        <p data-i18n="cert2_desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Sertifikat Kompetensi Ujian Keahlian Teknik Jaringan Komputer dan Telekomunikasi (TA 2023/2024).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 3: Panitia Lomba Poster HMIF & UCMC (sertif3.jpg) -->
+                <div onclick="openLightbox('Sertifikat Penghargaan — Panitia Lomba Poster', 'HMIF UNIBA & UCMC UNIBA', 'Penghargaan atas partisipasi sebagai Panitia Lomba Poster bertema &quot;Crypto & Capital: Sinergi Teknologi dan Pasar Modal di Tangan Generasi Digital&quot; yang diselenggarakan oleh HMIF UNIBA dan UCMC UNIBA.', 'sertif3.jpg')" class="project-card rounded-2xl bg-white border border-green-200 shadow-sm cursor-pointer flex flex-col justify-between" oncontextmenu="return false;">
+                    <div class="h-56 overflow-hidden relative bg-green-50 flex items-center justify-center p-3 border-b border-green-100">
+                        <img src="sertif3.jpg" onerror="this.src='https://placehold.co/600x400/15803d/ffffff?text=Sertifikat+HMIF+UCMC'" alt="Sertifikat Panitia Lomba Poster HMIF & UCMC" class="w-full h-full object-cover rounded-lg proteksi-foto">
+                        <div class="absolute inset-0 z-10" oncontextmenu="return false;"></div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[11px] font-oswald tracking-widest text-green-700 uppercase font-semibold">HMIF &amp; UCMC UNIBA</span>
+                        <h3 data-i18n="cert3_name" class="font-anton text-2xl text-green-950 tracking-wide mt-1">PANITIA LOMBA POSTER</h3>
+                        <p data-i18n="cert3_desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Sertifikat Penghargaan tema &ldquo;Crypto &amp; Capital: Sinergi Teknologi dan Pasar Modal di Tangan Generasi Digital.&rdquo;
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: CONTACT ME & THANK YOU
+    =========================================== -->
+    <section id="contact" class="ambient-bg min-h-screen w-full py-24 px-6 md:px-12 relative overflow-hidden flex items-center">
+        <div class="max-w-6xl mx-auto w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Social Links (Grid 2 Kolom, Tidak Melayang) -->
+                <div class="lg:col-span-7 flex flex-col items-center lg:items-start">
+                    <h3 data-i18n="contact_title" class="font-anton text-3xl sm:text-4xl tracking-wider text-green-950 uppercase mb-6">
+                        HUBUNGI SAYA
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-xl">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6282221304372?text=Halo%20Fauzan%2C%20saya%20tertarik%20melihat%20portofolio%20Anda." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-white border border-green-200 rounded-xl hover:border-green-600 hover:shadow-md transition-all group">
+                            <span class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center text-xl group-hover:scale-110 transition-transform flex-shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-oswald text-sm tracking-wider text-green-950 uppercase font-bold">WhatsApp</p>
+                                <p class="text-xs text-slate-600 truncate">+62 822 2130 4372</p>
+                            </div>
+                        </a>
+
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/fauzaniksanpambudi" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-white border border-green-200 rounded-xl hover:border-green-600 hover:shadow-md transition-all group">
+                            <span class="w-10 h-10 rounded-full bg-green-800 text-white flex items-center justify-center text-lg group-hover:scale-110 transition-transform flex-shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-oswald text-sm tracking-wider text-green-950 uppercase font-bold">LinkedIn</p>
+                                <p class="text-xs text-slate-600 truncate">fauzaniksanpambudi</p>
+                            </div>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:iksanfauzan39@gmail.com" class="flex items-center gap-4 p-4 bg-white border border-green-200 rounded-xl hover:border-green-600 hover:shadow-md transition-all group">
+                            <span class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center text-lg group-hover:scale-110 transition-transform flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-oswald text-sm tracking-wider text-green-950 uppercase font-bold">Email</p>
+                                <p class="text-xs text-slate-600 truncate">iksanfauzan39@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="https://github.com/iksanfauzan39-gif" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-white border border-green-200 rounded-xl hover:border-green-600 hover:shadow-md transition-all group">
+                            <span class="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center text-lg group-hover:scale-110 transition-transform flex-shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-oswald text-sm tracking-wider text-green-950 uppercase font-bold">GitHub</p>
+                                <p class="text-xs text-slate-600 truncate">iksanfauzan39-gif</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: THANK YOU -->
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center text-center lg:text-right">
+                    <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl tracking-tight text-green-950 leading-[0.95] uppercase select-none">
+                        <span data-i18n="thanks_word">TERIMA KASIH</span>
+                    </h2>
+                    <p data-i18n="thanks_sub" class="mt-4 font-oswald text-xs sm:text-sm tracking-[0.18em] text-green-900/70 uppercase max-w-sm">
+                        Sukoharjo, Jawa Tengah &bull; Sampai jumpa di kolaborasi berikutnya.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Copyright -->
+    <footer class="border-t border-green-200 bg-green-50 py-6 text-center">
+        <p class="text-xs font-oswald tracking-widest text-green-900 uppercase">
+            &copy; PORTOFOLIO &bull; FAUZAN IKSAN PAMBUDI. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <!-- Project & Certificate Lightbox Modal dengan Fitur Zoom & Slide -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-green-950/85 backdrop-blur-md p-4" onclick="if(event.target === this) closeModal('lightbox-modal')">
+        <div class="bg-white border border-green-200 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <!-- Area Gambar (Bisa di-scroll jika di-zoom) -->
+            <div id="lightbox-viewport" class="relative h-[55vh] sm:h-[60vh] bg-[#141414] overflow-auto flex items-center justify-center" oncontextmenu="return false;">
+                <img id="lightbox-img" src="" onerror="this.src='https://placehold.co/800x450/15803d/ffffff?text=Gambar+Tidak+Ditemukan'" alt="Preview" class="max-w-full max-h-full object-contain transition-transform duration-200 origin-center proteksi-foto">
+                
+                <!-- Tombol Close -->
+                <button onclick="closeModal('lightbox-modal')" class="fixed sm:absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-green-950/80 hover:bg-green-950 text-white flex items-center justify-center text-xl shadow-md">&times;</button>
+
+                <!-- Tombol Slide Kiri (Prev) -->
+                <button id="lightbox-prev" onclick="changeSlide(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-green-950/80 hover:bg-green-950 text-white flex items-center justify-center text-lg shadow-md transition-all" title="Sebelumnya">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- Tombol Slide Kanan (Next) -->
+                <button id="lightbox-next" onclick="changeSlide(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-green-950/80 hover:bg-green-950 text-white flex items-center justify-center text-lg shadow-md transition-all" title="Berikutnya">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <!-- Indikator Slide (contoh: 1 / 2) -->
+                <div id="lightbox-counter" class="hidden absolute top-3 left-3 z-30 bg-green-950/80 text-white text-xs font-oswald tracking-wider px-3 py-1 rounded-full shadow-md">
+                    1 / 2
+                </div>
+
+                <!-- Kontrol Zoom -->
+                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 bg-green-950/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-full border border-white/15 shadow-lg">
+                    <button onclick="zoomLightbox(-0.25)" class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center text-sm" title="Zoom Out">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </button>
+                    <button onclick="resetZoom()" id="zoom-level" class="text-xs font-oswald tracking-wider px-2 hover:text-emerald-300" title="Reset Zoom">
+                        100%
+                    </button>
+                    <button onclick="zoomLightbox(0.25)" class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center text-sm" title="Zoom In">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <span id="lightbox-cat" class="text-xs font-oswald tracking-widest text-green-700 font-bold uppercase">CATEGORY</span>
+                <h3 id="lightbox-title" class="font-anton text-2xl sm:text-3xl tracking-wide text-green-950 uppercase mt-1">TITLE</h3>
+                <p id="lightbox-desc" class="text-sm text-slate-600 mt-3 leading-relaxed">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactions, Zoom, Slide & Translation -->
+    <script>
+        // Kamus Terjemahan (ID / EN)
+        const translations = {
+            id: {
+                nav_profile: "PROFIL",
+                nav_project: "PROJECT",
+                nav_cert: "SERTIFIKAT",
+                nav_contact: "KONTAK",
+                hero_subtitle: "Mahasiswa Informatika Universitas Islam Batik Surakarta",
+                btn_start: "MULAI",
+                hello_label: "HALO, SAYA",
+                role_tag: "WEB DEV • DESAINER",
+                about_title: "TENTANG SAYA",
+                about_desc: "Mahasiswa semester 5 Jurusan Informatika di Universitas Islam Batik Surakarta yang memiliki ketertarikan pada bidang teknologi informasi dan pengembangan perangkat lunak. Memiliki kemampuan dalam pengembangan aplikasi web, pengembangan gim, dan pemrograman. Mudah beradaptasi dengan teknologi baru, mampu bekerja dalam tim, serta aktif dalam kegiatan organisasi.",
+                skills_title: "KEAHLIAN & TOOLS",
+                training_desc: "Pelatihan: Desain Grafis — Balai Pelatihan Vokasi dan Produktivitas (BPVP) (2025)",
+                edu_title: "PENDIDIKAN",
+                edu_major: "S1 Informatika • IPK 3,63",
+                exp_title: "PENGALAMAN",
+                exp_hmif: "HMIF Uniba: Kepala Bidang Riset & Development (Jul–Des 2026)",
+                exp_ukmi: "UKMI Kyai Mojo: Kepala Bidang Kaderisasi (Jul–Des 2026)",
+                exp_lidm: "LIDM 2026 (NoteFlow): Peserta & Database Designer (Tim 4 orang)",
+                exp_intern: "CNC Computer: Helper Teknisi (PKL, Sep 2023–Feb 2024)",
+                lang_title: "BAHASA",
+                lang_sub: "(KOMUNIKASI)",
+                lang_java: "JAWA",
+                project_title: "PORTOFOLIO PROYEK",
+                proj1_cat: "Tim 4 Orang • LIDM 2026",
+                proj1_desc: "Platform pembelajaran adaptif berbasis Speech-to-Text real-time, AI Mind Mapping, dan Learning Analytics untuk mahasiswa tunarungu di Indonesia.",
+                proj1_role_label: "Yang dibuat:",
+                proj1_point1: "Merancang struktur dan tabel database aplikasi untuk mendukung pengelolaan data pengguna, materi pembelajaran, serta analitik belajar.",
+                proj1_point2: "Model awal antarmuka UI/UX sebelum digabungkan bersama tim.",
+                btn_view_ui: "Lihat UI/UX",
+                btn_view_db: "Lihat Database",
+                btn_open_app: "Buka App",
+                proj2_desc: "Rancangan sistem pertanian cabai & tomat dengan integrasi sensor tanah dan cuaca.",
+                proj2_role_label: "Yang dibuat:",
+                proj2_point1: "Struktur database & wireframe UI/UX untuk budidaya cabai dan tomat.",
+                proj2_point2: "Konsep integrasi sensor kelembapan tanah, rekomendasi pupuk, dan pantauan harga pasar.",
+                cert_title: "SERTIFIKAT",
+                cert1_name: "PEMBUATAN DESAIN GRAFIS",
+                cert1_desc: "Pelatihan Berbasis Kompetensi (PBK) selama 80 JP dari Kementerian Ketenagakerjaan RI — dinyatakan Lulus.",
+                cert2_name: "KOMPETENSI TJKT (UKK)",
+                cert2_desc: "Sertifikat Kompetensi Ujian Keahlian Teknik Jaringan Komputer dan Telekomunikasi (TA 2023/2024).",
+                cert3_name: "PANITIA LOMBA POSTER",
+                cert3_desc: "Sertifikat Penghargaan tema \"Crypto & Capital: Sinergi Teknologi dan Pasar Modal di Tangan Generasi Digital.\"",
+                contact_title: "HUBUNGI SAYA",
+                thanks_word: "TERIMA KASIH",
+                thanks_sub: "Sukoharjo, Jawa Tengah • Sampai jumpa di kolaborasi berikutnya."
+            },
+            en: {
+                nav_profile: "PROFILE",
+                nav_project: "PROJECT",
+                nav_cert: "CERTIFICATES",
+                nav_contact: "CONTACT",
+                hero_subtitle: "Informatics Student at Islamic Batik University, Surakarta",
+                btn_start: "START",
+                hello_label: "HELLO, I AM",
+                role_tag: "WEB DEV • DESIGNER",
+                about_title: "ABOUT ME",
+                about_desc: "5th-semester Informatics student at Islamic Batik University Surakarta with a strong interest in information technology and software development. Skilled in web application development, game development, and programming. Adaptable to new technologies, collaborative in teams, and active in student organizations.",
+                skills_title: "SKILLS & TOOLS",
+                training_desc: "Training: Graphic Design — BPVP (2025)",
+                edu_title: "EDUCATION",
+                edu_major: "B.Sc. Informatics • GPA 3.63",
+                exp_title: "EXPERIENCE",
+                exp_hmif: "HMIF Uniba: Head of R&D Division (Jul–Dec 2026)",
+                exp_ukmi: "UKMI Kyai Mojo: Head of Cadreization Division (Jul–Dec 2026)",
+                exp_lidm: "LIDM 2026 (NoteFlow): Participant & Database Designer (Team of 4)",
+                exp_intern: "CNC Computer: Technical Helper (PKL, Sep 2023–Feb 2024)",
+                lang_title: "LANGUAGE",
+                lang_sub: "(COMMUNICATION)",
+                lang_java: "JAVANESE",
+                project_title: "PROJECT PORTFOLIO",
+                proj1_cat: "Team of 4 • LIDM 2026",
+                proj1_desc: "Adaptive learning platform powered by real-time Speech-to-Text, AI Mind Mapping, and Learning Analytics for deaf university students in Indonesia.",
+                proj1_role_label: "What I built:",
+                proj1_point1: "Designed the application database structure and tables to support user data, learning materials, and learning analytics.",
+                proj1_point2: "Initial UI/UX interface modeling before team integration.",
+                btn_view_ui: "View UI/UX",
+                btn_view_db: "View Database",
+                btn_open_app: "Open App",
+                proj2_desc: "Chili & tomato smart farming system integrating soil sensors and weather forecasts.",
+                proj2_role_label: "What I built:",
+                proj2_point1: "Database structure & UI/UX wireframes for chili and tomato cultivation.",
+                proj2_point2: "Integration concept for soil moisture sensors, fertilizer recommendations, and market price tracking.",
+                cert_title: "CERTIFICATES",
+                cert1_name: "GRAPHIC DESIGN CREATION",
+                cert1_desc: "80-hour Competency-Based Training (PBK) from the Ministry of Manpower RI — declared Graduated.",
+                cert2_name: "COMPUTER & NETWORKING (UKK)",
+                cert2_desc: "Competency Certificate for Computer and Telecommunications Network Engineering (2023/2024).",
+                cert3_name: "POSTER COMPETITION COMMITTEE",
+                cert3_desc: "Certificate of Appreciation for the theme \"Crypto & Capital: Synergy of Technology and Capital Markets in the Hands of the Digital Generation.\"",
+                contact_title: "CONTACT ME",
+                thanks_word: "THANK YOU",
+                thanks_sub: "Sukoharjo, Central Java • See you in the next collaboration."
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            const btnId = document.getElementById('btn-lang-id');
+            const btnEn = document.getElementById('btn-lang-en');
+            if (lang === 'id') {
+                btnId.className = "px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold bg-green-700 text-white transition-all";
+                btnEn.className = "px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold text-green-800 hover:bg-green-50 transition-all";
+            } else {
+                btnEn.className = "px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold bg-green-700 text-white transition-all";
+                btnId.className = "px-3 py-1 rounded-full text-xs font-oswald tracking-wider font-bold text-green-800 hover:bg-green-50 transition-all";
+            }
+        }
+
+        // Smooth scroll helper
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Handlers (for Lightbox)
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Variabel & Fungsi Zoom Lightbox
+        let currentZoom = 1;
+
+        function updateZoom() {
+            const img = document.getElementById('lightbox-img');
+            const label = document.getElementById('zoom-level');
+            img.style.transform = `scale(${currentZoom})`;
+            label.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function zoomLightbox(delta) {
+            currentZoom = Math.min(Math.max(0.5, currentZoom + delta), 3.5);
+            updateZoom();
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            updateZoom();
+        }
+
+        // Variabel Slide Lightbox
+        let currentSlides = [];
+        let currentSlideIndex = 0;
+
+        function updateSlideUI() {
+            const img = document.getElementById('lightbox-img');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const counter = document.getElementById('lightbox-counter');
+
+            img.src = currentSlides[currentSlideIndex];
+            resetZoom();
+
+            if (currentSlides.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `${currentSlideIndex + 1} / ${currentSlides.length}`;
+            } else {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+        }
+
+        function changeSlide(direction) {
+            if (currentSlides.length <= 1) return;
+            currentSlideIndex = (currentSlideIndex + direction + currentSlides.length) % currentSlides.length;
+            updateSlideUI();
+        }
+
+        // Lightbox Handler (support 1 gambar maupun banyak gambar / slide)
+        function openLightbox(title, category, desc, imgSrc) {
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-cat').textContent = category;
+            document.getElementById('lightbox-desc').textContent = desc;
+
+            currentSlides = Array.isArray(imgSrc) ? imgSrc : [imgSrc];
+            currentSlideIndex = 0;
+            updateSlideUI();
+
+            openModal('lightbox-modal');
+        }
+
+        // Dukungan Zoom pakai Scroll Mouse di area gambar
+        document.getElementById('lightbox-viewport').addEventListener('wheel', function(e) {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.2 : -0.2;
+            zoomLightbox(delta);
+        }, { passive: false });
+
+        // Mobile Drawer Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Spy & Sticky Navbar Visibility
+        const sections = ['hero', 'profil', 'project', 'sertifikat', 'contact'];
+        const pillNav = document.getElementById('pill-nav');
+        const stickyNav = document.getElementById('sticky-nav');
+        const navPills = document.querySelectorAll('.nav-pill');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 250) {
+                pillNav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+                stickyNav.classList.add('bg-white/85', 'backdrop-blur-md', 'border-b', 'border-green-200/70');
+            } else {
+                pillNav.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                stickyNav.classList.remove('bg-white/85', 'backdrop-blur-md', 'border-b', 'border-green-200/70');
+            }
+
+            let currentSection = '';
+            sections.forEach(secId => {
+                const sectionEl = document.getElementById(secId);
+                if (sectionEl) {
+                    const top = sectionEl.offsetTop - 220;
+                    const bottom = top + sectionEl.offsetHeight;
+                    if (scrollY >= top && scrollY < bottom) {
+                        currentSection = secId;
+                    }
+                }
+            });
+
+            navPills.forEach(pill => {
+                pill.classList.remove('active');
+                if (pill.getAttribute('data-section') === currentSection) {
+                    pill.classList.add('active');
+                }
+            });
+        });
+
+        // Global anti drag & klik kanan untuk semua <img>
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('contextmenu', e => e.preventDefault());
+            img.addEventListener('dragstart', e => e.preventDefault());
+        });
+    </script>
+</body>
+</html>
